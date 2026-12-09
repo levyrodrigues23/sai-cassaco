@@ -1,0 +1,342 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/comandos.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/quintal.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/olhos.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fedor.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/galinha.png" id="5"]
+
+[sub_resource type="AtlasTexture" id="galinha_parada"]
+atlas = ExtResource("5")
+region = Rect2(0, 0, 16, 16)
+
+[node name="Comandos" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fundo" type="TextureRect" parent="."]
+modulate = Color(0.4, 0.45, 0.85, 1)
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("2")
+
+[node name="Escurecer" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.1, 0.55)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Caixa" type="VBoxContainer" parent="Centro"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Titulo" type="Label" parent="Centro/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "Comandos"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Grade" type="GridContainer" parent="Centro/Caixa"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="TeclasAndar" type="HBoxContainer" parent="Centro/Caixa/Grade"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="WASD" type="VBoxContainer" parent="Centro/Caixa/Grade/TeclasAndar"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Cima" type="HBoxContainer" parent="Centro/Caixa/Grade/TeclasAndar/WASD"]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Tecla" type="PanelContainer" parent="Centro/Caixa/Grade/TeclasAndar/WASD/Cima"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclasAndar/WASD/Cima/Tecla"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "W"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Baixo" type="HBoxContainer" parent="Centro/Caixa/Grade/TeclasAndar/WASD"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Tecla0" type="PanelContainer" parent="Centro/Caixa/Grade/TeclasAndar/WASD/Baixo"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclasAndar/WASD/Baixo/Tecla0"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tecla1" type="PanelContainer" parent="Centro/Caixa/Grade/TeclasAndar/WASD/Baixo"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclasAndar/WASD/Baixo/Tecla1"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tecla2" type="PanelContainer" parent="Centro/Caixa/Grade/TeclasAndar/WASD/Baixo"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclasAndar/WASD/Baixo/Tecla2"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ou" type="Label" parent="Centro/Caixa/Grade/TeclasAndar"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.95, 0.92, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "ou"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Setas" type="VBoxContainer" parent="Centro/Caixa/Grade/TeclasAndar"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Cima" type="HBoxContainer" parent="Centro/Caixa/Grade/TeclasAndar/Setas"]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Tecla" type="PanelContainer" parent="Centro/Caixa/Grade/TeclasAndar/Setas/Cima"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclasAndar/Setas/Cima/Tecla"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "↑"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Baixo" type="HBoxContainer" parent="Centro/Caixa/Grade/TeclasAndar/Setas"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Tecla0" type="PanelContainer" parent="Centro/Caixa/Grade/TeclasAndar/Setas/Baixo"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclasAndar/Setas/Baixo/Tecla0"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "←"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tecla1" type="PanelContainer" parent="Centro/Caixa/Grade/TeclasAndar/Setas/Baixo"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclasAndar/Setas/Baixo/Tecla1"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "↓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tecla2" type="PanelContainer" parent="Centro/Caixa/Grade/TeclasAndar/Setas/Baixo"]
+layout_mode = 2
+custom_minimum_size = Vector2(13, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclasAndar/Setas/Baixo/Tecla2"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "→"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Andar" type="Label" parent="Centro/Caixa/Grade"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "Andar"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="TeclaEspaco" type="HBoxContainer" parent="Centro/Caixa/Grade"]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="Espaco" type="PanelContainer" parent="Centro/Caixa/Grade/TeclaEspaco"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclaEspaco/Espaco"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "Espaço"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Vassourada" type="Label" parent="Centro/Caixa/Grade"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "Vassourada"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="TeclaEsc" type="HBoxContainer" parent="Centro/Caixa/Grade"]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="Esc" type="PanelContainer" parent="Centro/Caixa/Grade/TeclaEsc"]
+layout_mode = 2
+custom_minimum_size = Vector2(22, 0)
+theme_type_variation = &"Tecla"
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Grade/TeclaEsc/Esc"]
+layout_mode = 2
+theme_type_variation = &"TeclaTexto"
+text = "Esc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pausar" type="Label" parent="Centro/Caixa/Grade"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "Pausar"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Dicas" type="HBoxContainer" parent="Centro/Caixa"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="Olhos" type="HBoxContainer" parent="Centro/Caixa/Dicas"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Icone" type="TextureRect" parent="Centro/Caixa/Dicas/Olhos"]
+layout_mode = 2
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Dicas/Olhos"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "cassaco chegando"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fedor" type="HBoxContainer" parent="Centro/Caixa/Dicas"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Icone" type="TextureRect" parent="Centro/Caixa/Dicas/Fedor"]
+layout_mode = 2
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Dicas/Fedor"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "deixa a Vó lenta"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Galinha" type="HBoxContainer" parent="Centro/Caixa/Dicas"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Icone" type="TextureRect" parent="Centro/Caixa/Dicas/Galinha"]
+layout_mode = 2
+custom_minimum_size = Vector2(16, 16)
+texture = SubResource("galinha_parada")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Centro/Caixa/Dicas/Galinha"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "proteja até as 5h"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Voltar" type="Button" parent="Centro/Caixa"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(70, 0)
+theme_override_font_sizes/font_size = 8
+text = "Voltar"
+

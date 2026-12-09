@@ -1,0 +1,7 @@
+.godot/
+*.import.tmp
+export/
+*.zip
+.DS_Store
+.idea/
+.vscode/

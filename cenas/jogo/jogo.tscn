@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://b2142t8tgouep"]
+
+[ext_resource type="Script" uid="uid://dr8w0bqxjypfo" path="res://scripts/jogo.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cev0o4jrg0awb" path="res://assets/sprites/quintal.png" id="2"]
+[ext_resource type="PackedScene" path="res://cenas/jogo/vo.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://cenas/jogo/coqueiro.tscn" id="4"]
+[ext_resource type="AudioStream" uid="uid://w8acvmdyu57h" path="res://assets/audio/sfx/ambiente_noite.ogg" id="5"]
+[ext_resource type="AudioStream" uid="uid://b4lbo3dqxi86" path="res://assets/audio/sfx/cacarejo.ogg" id="cacarejo"]
+[ext_resource type="AudioStream" uid="uid://b6afdirvh6jhk" path="res://assets/audio/sfx/cassaco.ogg" id="cassaco"]
+[ext_resource type="AudioStream" uid="uid://omx4gpoafx3d" path="res://assets/audio/sfx/fedor.ogg" id="fedor"]
+[ext_resource type="AudioStream" uid="uid://s25gqoyp2y83" path="res://assets/audio/sfx/galo.ogg" id="galo"]
+[ext_resource type="Shader" uid="uid://fl6tvjgt6j6m" path="res://shaders/lamparina.gdshader" id="lamparina"]
+[ext_resource type="PackedScene" path="res://cenas/telas/pausa.tscn" id="pausa"]
+[ext_resource type="AudioStream" uid="uid://2lgtm78n5nlt" path="res://assets/audio/musica/trilha.ogg" id="trilha"]
+[ext_resource type="AudioStream" uid="uid://jxvjbc5bff4f" path="res://assets/audio/sfx/vassourada.ogg" id="vassourada"]
+
+[sub_resource type="RectangleShape2D" id="r_cima"]
+size = Vector2(304, 4)
+
+[sub_resource type="RectangleShape2D" id="r_baixo"]
+size = Vector2(304, 4)
+
+[sub_resource type="RectangleShape2D" id="r_esq"]
+size = Vector2(4, 160)
+
+[sub_resource type="RectangleShape2D" id="r_dir"]
+size = Vector2(4, 160)
+
+[sub_resource type="RectangleShape2D" id="r_casa"]
+size = Vector2(60, 20)
+
+[sub_resource type="ShaderMaterial" id="material_lamparina"]
+shader = ExtResource("lamparina")
+shader_parameter/posicao_luz = Vector2(0, 0)
+shader_parameter/raio = 40.0
+shader_parameter/borda = 14.0
+shader_parameter/altura = 10.0
+shader_parameter/cor_noite = Color(0.02, 0.02, 0.08, 0.85)
+shader_parameter/cor_chama = Color(1, 0.62, 0.25, 0.1)
+
+[node name="Jogo" type="Node2D" unique_id=822296377]
+script = ExtResource("1")
+
+[node name="Fundo" type="Sprite2D" parent="." unique_id=851134743]
+texture = ExtResource("2")
+centered = false
+
+[node name="Cenario" type="StaticBody2D" parent="." unique_id=36128389]
+
+[node name="Cima" type="CollisionShape2D" parent="Cenario" unique_id=1318842559]
+position = Vector2(160, 18)
+shape = SubResource("r_cima")
+
+[node name="Baixo" type="CollisionShape2D" parent="Cenario" unique_id=595701547]
+position = Vector2(160, 170)
+shape = SubResource("r_baixo")
+
+[node name="Esq" type="CollisionShape2D" parent="Cenario" unique_id=782750177]
+position = Vector2(10, 94)
+shape = SubResource("r_esq")
+
+[node name="Dir" type="CollisionShape2D" parent="Cenario" unique_id=565872420]
+position = Vector2(310, 94)
+shape = SubResource("r_dir")
+
+[node name="Casa" type="CollisionShape2D" parent="Cenario" unique_id=343157152]
+position = Vector2(160, 30)
+shape = SubResource("r_casa")
+
+[node name="Entradas" type="Node2D" parent="." unique_id=2012350254]
+
+[node name="BuracoEsquerda" type="Marker2D" parent="Entradas" unique_id=1411550634 groups=["entradas"]]
+position = Vector2(6, 112)
+
+[node name="BuracoDireita" type="Marker2D" parent="Entradas" unique_id=1341868918 groups=["entradas"]]
+position = Vector2(314, 112)
+
+[node name="BuracoBaixo" type="Marker2D" parent="Entradas" unique_id=1567747679 groups=["entradas"]]
+position = Vector2(200, 176)
+
+[node name="CoqueiroEsquerdo" parent="Entradas" unique_id=1270171201 instance=ExtResource("4")]
+position = Vector2(40, 34)
+
+[node name="CoqueiroDireito" parent="Entradas" unique_id=2046328734 instance=ExtResource("4")]
+position = Vector2(280, 34)
+
+[node name="Galinhas" type="Node2D" parent="." unique_id=2001513948]
+y_sort_enabled = true
+
+[node name="Cassacos" type="Node2D" parent="." unique_id=488302202]
+
+[node name="Efeitos" type="Node2D" parent="." unique_id=1223864623]
+
+[node name="Vo" parent="." unique_id=1388959391 instance=ExtResource("3")]
+position = Vector2(160, 150)
+
+[node name="Escuro" type="ColorRect" parent="." unique_id=1181507592]
+z_index = 15
+material = SubResource("material_lamparina")
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=900109254]
+
+[node name="Hora" type="Label" parent="HUD" unique_id=489395337]
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 120.0
+offset_bottom = 15.0
+theme_override_font_sizes/font_size = 8
+text = "22:00"
+
+[node name="Galinhas" type="Label" parent="HUD" unique_id=904856712]
+offset_left = 236.0
+offset_top = 1.0
+offset_right = 316.0
+offset_bottom = 15.0
+theme_override_font_sizes/font_size = 8
+text = "Galinhas: 6"
+horizontal_alignment = 2
+
+[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=765425626]
+stream = ExtResource("trilha")
+volume_db = -3.0
+bus = &"Musica"
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." unique_id=754877113]
+stream = ExtResource("5")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="SomVassourada" type="AudioStreamPlayer" parent="." unique_id=248068146]
+stream = ExtResource("vassourada")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="SomCacarejo" type="AudioStreamPlayer" parent="." unique_id=145701722]
+stream = ExtResource("cacarejo")
+volume_db = -9.0
+bus = &"SFX"
+
+[node name="SomCassaco" type="AudioStreamPlayer" parent="." unique_id=609262796]
+stream = ExtResource("cassaco")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="SomFedor" type="AudioStreamPlayer" parent="." unique_id=1133163853]
+stream = ExtResource("fedor")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="SomGalo" type="AudioStreamPlayer" parent="." unique_id=933671145]
+stream = ExtResource("galo")
+volume_db = -7.0
+bus = &"SFX"
+
+[node name="Pausa" parent="." unique_id=107517493 instance=ExtResource("pausa")]

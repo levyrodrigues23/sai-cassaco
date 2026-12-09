@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://cdmfq1f5pcry7"]
+
+[ext_resource type="Script" uid="uid://bqvxjmptbaj37" path="res://scripts/cassaco.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dvmnarao7p80a" path="res://assets/sprites/cassaco.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dkll57cjm2civ" path="res://assets/sprites/olhos.png" id="3"]
+
+[sub_resource type="AtlasTexture" id="at_andando_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="at_andando_1"]
+atlas = ExtResource("2")
+region = Rect2(24, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="at_andando_2"]
+atlas = ExtResource("2")
+region = Rect2(48, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="at_andando_3"]
+atlas = ExtResource("2")
+region = Rect2(72, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="at_carregando_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 16, 24, 16)
+
+[sub_resource type="AtlasTexture" id="at_carregando_1"]
+atlas = ExtResource("2")
+region = Rect2(24, 16, 24, 16)
+
+[sub_resource type="AtlasTexture" id="at_carregando_2"]
+atlas = ExtResource("2")
+region = Rect2(48, 16, 24, 16)
+
+[sub_resource type="AtlasTexture" id="at_carregando_3"]
+atlas = ExtResource("2")
+region = Rect2(72, 16, 24, 16)
+
+[sub_resource type="AtlasTexture" id="at_fugindo_0"]
+atlas = ExtResource("2")
+region = Rect2(0, 32, 24, 16)
+
+[sub_resource type="AtlasTexture" id="at_fugindo_1"]
+atlas = ExtResource("2")
+region = Rect2(24, 32, 24, 16)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_andando_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_andando_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_andando_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_andando_3")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_carregando_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_carregando_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_carregando_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_carregando_3")
+}],
+"loop": 1,
+"name": &"carregando",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at_fugindo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("at_fugindo_1")
+}],
+"loop": 1,
+"name": &"fugindo",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="corpo"]
+radius = 6.0
+
+[node name="Cassaco" type="Area2D" unique_id=1681895673 groups=["cassacos"]]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1844505533]
+position = Vector2(0, -8)
+sprite_frames = SubResource("frames")
+animation = &"andando"
+
+[node name="Olhos" type="Sprite2D" parent="." unique_id=1305223798]
+z_index = 20
+position = Vector2(0, -6)
+texture = ExtResource("3")
+
+[node name="Corpo" type="CollisionShape2D" parent="." unique_id=1000401634]
+position = Vector2(0, -5)
+shape = SubResource("corpo")
+
+[node name="Aviso" type="Timer" parent="." unique_id=2105135510]
+wait_time = 1.5
+one_shot = true
+autostart = true

@@ -1,0 +1,138 @@
+[gd_resource type="Theme" format=3 uid="uid://ermmqsat5x0y"]
+
+[ext_resource type="Texture2D" uid="uid://dykhp6hsbljny" path="res://assets/ui/seletor.png" id="seletor"]
+[ext_resource type="Texture2D" uid="uid://dcfj1qcgtdn37" path="res://assets/ui/seletor_foco.png" id="seletor_foco"]
+
+[sub_resource type="StyleBoxFlat" id="botao_desativado"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.11, 0.08, 0.18, 0.5)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.27, 0.36, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="foco"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8, 0.3, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="botao_destaque"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.2, 0.13, 0.27, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8, 0.3, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="botao"]
+content_margin_left = 6.0
+content_margin_top = 1.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.11, 0.08, 0.18, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.33, 0.58, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="botao_apertado"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 1.0
+bg_color = Color(0.06, 0.04, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8, 0.3, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="trilho_cheio"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.85, 0.62, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.33, 0.58, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="trilho_cheio_foco"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.8, 0.3, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8, 0.3, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="trilho"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.11, 0.08, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.33, 0.58, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="tecla"]
+content_margin_left = 3.0
+content_margin_top = 1.0
+content_margin_right = 3.0
+content_margin_bottom = 1.0
+bg_color = Color(0.95, 0.92, 0.8, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.11, 0.08, 0.18, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+anti_aliasing = false
+
+[resource]
+Button/colors/font_color = Color(0.95, 0.92, 0.8, 1)
+Button/colors/font_disabled_color = Color(0.5, 0.48, 0.55, 1)
+Button/colors/font_focus_color = Color(1, 0.85, 0.4, 1)
+Button/colors/font_hover_color = Color(1, 0.85, 0.4, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.8, 0.3, 1)
+Button/colors/font_pressed_color = Color(1, 0.8, 0.3, 1)
+Button/styles/disabled = SubResource("botao_desativado")
+Button/styles/focus = SubResource("foco")
+Button/styles/hover = SubResource("botao_destaque")
+Button/styles/normal = SubResource("botao")
+Button/styles/pressed = SubResource("botao_apertado")
+HSlider/icons/grabber = ExtResource("seletor")
+HSlider/icons/grabber_highlight = ExtResource("seletor_foco")
+HSlider/styles/grabber_area = SubResource("trilho_cheio")
+HSlider/styles/grabber_area_highlight = SubResource("trilho_cheio_foco")
+HSlider/styles/slider = SubResource("trilho")
+Tecla/base_type = &"PanelContainer"
+Tecla/styles/panel = SubResource("tecla")
+TeclaTexto/base_type = &"Label"
+TeclaTexto/colors/font_color = Color(0.11, 0.08, 0.18, 1)
+TeclaTexto/font_sizes/font_size = 8
